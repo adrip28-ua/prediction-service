@@ -1,0 +1,23 @@
+const app = require("./src/app");
+const ort = require("onnxruntime-node");
+const path = require("path");
+const predictionService = require(
+    "./src/services/prediction.service"
+);
+
+
+const PORT = 3002;
+
+
+async function iniciar() {
+    await predictionService.initModel();
+    app.listen(PORT, () => {
+        console.log(`Servidor en http://localhost:${PORT}`);
+    });
+}
+
+
+iniciar().catch(error => {
+    console.error("Error al iniciar el servidor:", error);
+    process.exit(1);
+});
