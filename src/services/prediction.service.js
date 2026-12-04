@@ -55,17 +55,14 @@ async function predict(features) {
         [session.inputNames[0]]: tensor,
     });
 
-    // Aquí iría la lógica para guardar en mongoDB
-    await Prediction.create({
+    // Devolver el consumo predicho
+    return {
         features,
         prediction: resultado[session.outputNames[0]].data[0],
         featureCount: features.length,
         source: "prediction-service",
         latencyMs: Date.now() - startTime,
-    });
-
-    // Devolver el consumo predicho
-    return resultado[session.outputNames[0]].data[0];
+    };
 }
 
 function cargado() {
@@ -75,9 +72,15 @@ function cargado() {
     return false;
 }
 
+async function savePrediction(predictionData) {
+    const pred = await Prediction.create(predictionData);
+    return pred;
+}
+
 module.exports = {
     initModel,
     getFeatures,
     predict,
     cargado,
+    savePrediction,
 };
