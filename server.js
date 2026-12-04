@@ -1,13 +1,11 @@
 const app = require("./src/app");
-const ort = require("onnxruntime-node");
-const path = require("path");
-const predictionService = require(
-    "./src/services/prediction.service"
-);
+require("dotenv").config();
+const mongo = require("mongoose");
+const predictionService = require("./src/services/prediction.service");
 
+mongo.connect(process.env.MONGO_URI);
 
-const PORT = 3002;
-
+const PORT = process.env.PORT || 3002;
 
 async function iniciar() {
     await predictionService.initModel();
@@ -16,8 +14,7 @@ async function iniciar() {
     });
 }
 
-
-iniciar().catch(error => {
+iniciar().catch((error) => {
     console.error("Error al iniciar el servidor:", error);
     process.exit(1);
 });
